@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 270" width="1200" height="270" role="img" aria-labelledby="title">
+<title id="title">RepoPulse Guard — Git checks for docs and configuration</title>
+<defs>
+ <linearGradient id="bg" x2="1" y2=".3"><stop stop-color="#091527"/><stop offset="1" stop-color="#102f40"/></linearGradient>
+ <linearGradient id="signal"><stop stop-color="#4ad6ff"/><stop offset="1" stop-color="#63f2af"/></linearGradient>
+ <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.5" fill="#74daca" opacity=".24"/></pattern>
+</defs>
+<rect width="1200" height="270" rx="22" fill="url(#bg)"/>
+<path fill="url(#dots)" d="M815 0h385v270H815z"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M141 49l72 27v54q0 55-72 92-72-37-72-92V76Z" stroke="url(#signal)" stroke-width="8" fill="#103446"/>
+ <path d="M46 133h65l17-35 23 73 18-38h68" stroke="url(#signal)" stroke-width="9"/>
+ <g stroke="#46708a" stroke-width="4"><path d="M873 168h327"/><path d="M925 168c47 0 18-73 75-73h200" stroke="#55e7bd"/></g>
+ <g fill="#102c40" stroke-width="5"><circle cx="925" cy="168" r="10" stroke="#6ebadb"/><circle cx="1000" cy="95" r="10" stroke="#55e7bd"/><circle cx="1100" cy="168" r="10" stroke="#6ebadb"/></g>
+ <circle cx="1100" cy="95" r="27" fill="#55e7bd"/><path d="M1088 95l8 8 16-17" stroke="#0a2635" stroke-width="6"/>
+</g>
+<text x="276" y="142" font-family="Arial, sans-serif" font-size="70" font-weight="700" letter-spacing="-2" fill="#f3f9ff">RepoPulse <tspan fill="#61eaca">Guard</tspan></text>
+<text x="279" y="188" font-family="Arial, sans-serif" font-size="26" fill="#b3ccde">Git checks for docs and configuration</text>
+</svg>

@@ -1,29 +1,52 @@
-# RepoPulse Guard
+![RepoPulse Guard — Git checks for docs and configuration](banner.svg)
 
-[Português](LEIAME.md) · v0.1.0 · Node.js 24+ · Git
+[![CI](https://github.com/amytuzzaki/repopulse-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/amytuzzaki/repopulse-guard/actions/workflows/ci.yml)
+[![Node.js 24+](https://img.shields.io/badge/Node.js-24%2B-12654e)](https://nodejs.org/)
+[![MIT](https://img.shields.io/badge/license-MIT-245577)](LICENSE)
+[Português](LEIAME.md) · [Contribute](CONTRIBUTING.md) · [Report a bug](https://github.com/amytuzzaki/repopulse-guard/issues/new)
 
-Catch broken local Markdown links and undocumented Node.js environment variables before merging. Compare the entire working tree against a commit so deleting a guide catches links in **unchanged** files.
+**Find the broken links and undocumented environment variables introduced by your change.** RepoPulse Guard checks local Markdown links and Node.js code against a Git commit. Scans run offline without an API key.
 
-## Run locally
+Delete a setup guide and the link in an untouched README breaks. A check limited to edited lines misses it. RepoPulse Guard scans both versions of the repository and reports the difference.
 
-From this repository's root, install with `npm ci --ignore-scripts`. Then run:
+## Try it in a temporary repository
+
+With Git and Node.js 24+ installed, run these commands in your terminal.
 
 ```sh
-npm run scan
-npm run scan -- --base HEAD
-npm run --silent scan -- --base HEAD --json
+git clone https://github.com/amytuzzaki/repopulse-guard.git
+cd repopulse-guard
+npm ci --ignore-scripts
+node demo.mjs
 ```
 
-To check another Git repository, run `node /absolute/path/to/repopulse-guard/src/cli.ts scan --base HEAD` from its root. Use a revision available locally. No checkout, API token or network request is needed during scanning.
-
-Example after deleting a linked file:
+The [demo](demo.mjs) creates a disposable Git repository with one old broken link. It introduces two problems, fixes them and removes the temporary directory.
 
 ```text
-RepoPulse Guard | 1 findings | 1 existing suppressed
-  "README.md":7 broken-link "docs/setup.md"
+1. Deleted setup.md and added APP_PORT
+RepoPulse Guard | 2 findings | 1 existing suppressed
+  "app.ts":1 missing-env "APP_PORT"
+  "README.md":1 broken-link "setup.md"
+2. Restored setup.md and documented APP_PORT
+RepoPulse Guard | 0 findings | 1 existing suppressed
 ```
 
-Restore the file or update its link. For a missing variable, document its name with an empty or safe example value in the root `.env.example`. Never commit secrets.
+## Scan your own project
+
+From the root of another Git repository, point Node.js at your local copy of the CLI. Replace `/path/to` with the parent directory of your clone.
+
+```sh
+node /path/to/repopulse-guard/src/cli.ts scan
+node /path/to/repopulse-guard/src/cli.ts scan --base HEAD
+node /path/to/repopulse-guard/src/cli.ts scan --base HEAD --json
+```
+
+| Output | What to do |
+| --- | --- |
+| `broken-link` | Restore the file or update the link relative to the Markdown file. |
+| `missing-env` | Add the variable name with an empty or safe example value to the root `.env.example`. Never commit secrets. |
+
+Use `--base HEAD` for uncommitted edits. For a branch, compare against the commit where it diverged from the target branch. In Bash with a local `origin/main` reference, use `--base "$(git merge-base HEAD origin/main)"`. A shallow clone may need more history.
 
 ## What counts as new?
 
@@ -38,4 +61,4 @@ Without a base, all findings count. With a base, match by rule, source path and 
 
 ## Contribute
 
-Run `npm run check` and `npm test`. Include a minimal failing example and regression test with parser changes. Remove private paths and credentials from reports. [MIT license](LICENSE).
+See the [contribution guide](CONTRIBUTING.md) for local checks, example issues and first contributions. Contributions are welcome in English and Portuguese.

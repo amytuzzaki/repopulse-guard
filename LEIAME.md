@@ -1,10 +1,27 @@
+![RepoPulse Guard](banner.svg)
+
+[English](README.md) · [Como contribuir](CONTRIBUTING.md) · [Testes no GitHub](https://github.com/amytuzzaki/repopulse-guard/actions)
+
 # RepoPulse Guard em português
 
-O RepoPulse Guard mostra links locais quebrados em Markdown e variáveis usadas no código JavaScript ou TypeScript que faltam no arquivo .env.example da raiz.
+Se você apagar um guia, o link no README pode quebrar mesmo que ninguém tenha editado o README. O RepoPulse Guard compara o projeto inteiro com um commit do Git e mostra quais links locais e variáveis de ambiente passaram a ter problemas.
 
-## Experimente no Windows
+## Demonstração no Windows
 
-Com Git e Node.js 24 ou superior instalados, abra o PowerShell na pasta repopulse-guard. Se baixou o ZIP, extraia primeiro e execute `git init` nessa pasta. O ZIP não inclui o histórico do Git.
+Com Git e Node.js 24 ou superior, abra o PowerShell em uma pasta onde deseja clonar o projeto. Se já estiver na pasta do projeto, use apenas os dois últimos comandos.
+
+```powershell
+git clone https://github.com/amytuzzaki/repopulse-guard.git
+cd repopulse-guard
+npm.cmd ci --ignore-scripts
+node demo.mjs
+```
+
+A [demonstração](demo.mjs) cria um repositório temporário, apaga um guia e adiciona uma variável chamada APP_PORT. A primeira análise encontra duas falhas novas. Depois das correções, a segunda mostra zero. O link que já estava quebrado fica fora dos dois resultados. O programa remove a pasta temporária ao terminar.
+
+## Analisar a cópia local
+
+Se baixou o ZIP, extraia primeiro e execute `git init` na pasta extraída. O ZIP não inclui o histórico do Git.
 
 ```powershell
 npm.cmd ci --ignore-scripts
