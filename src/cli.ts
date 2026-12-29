@@ -14,7 +14,7 @@ function scan(base?: string) {
   const names = rev ? git('ls-tree','-rz','--name-only',rev)
     : git('ls-files','-z','--cached','--others','--exclude-standard')
   const files = new Set(names.split('\0').filter(f => {
-    if (!f) return false
+    if (!f || f.split('/').includes('node_modules')) return false
     if (rev) return true
     try { return lstatSync(f).isFile() } catch (err: any) {
       if (err.code === 'ENOENT') return false
@@ -77,7 +77,7 @@ function scan(base?: string) {
 
 function main() {
   const args = process.argv.slice(2)
-  const usage = 'node src/cli.ts scan [--base <commit>] [--json] (run at Git root)'
+  const usage = 'repopulse-guard scan [--base <commit>] [--json] (run at Git root)'
   if (args.includes('--help')) return console.log(usage)
   if (args.shift() !== 'scan') throw Error(usage)
   let base: string | undefined, json = false
