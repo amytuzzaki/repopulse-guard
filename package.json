@@ -1,15 +1,53 @@
 {
   "name": "repopulse-guard",
-  "private": true,
   "version": "0.1.0",
   "type": "module",
   "license": "MIT",
-  "engines": {"node": ">=24"},
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "scan": "node src/cli.ts scan",
     "check": "tsc --noEmit --strict --target es2023 --module nodenext --types node --skipLibCheck src/cli.ts",
-    "test": "node --test test/scan.test.mjs"
+    "test": "node --test test/scan.test.mjs",
+    "build": "tsc --strict --target es2023 --module nodenext --types node --skipLibCheck --outDir dist --rootDir src src/cli.ts",
+    "prepare": "npm run build"
   },
-  "dependencies": {"typescript": "6.0.3"},
-  "devDependencies": {"@types/node": "24.12.2"}
+  "dependencies": {
+    "typescript": "6.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.12.2"
+  },
+  "description": "Check local Markdown links and Node.js environment variables against a Git baseline.",
+  "keywords": [
+    "cli",
+    "git",
+    "markdown",
+    "link-checker",
+    "dotenv",
+    "github-actions"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amytuzzaki/repopulse-guard.git"
+  },
+  "homepage": "https://github.com/amytuzzaki/repopulse-guard#readme",
+  "bugs": {
+    "url": "https://github.com/amytuzzaki/repopulse-guard/issues"
+  },
+  "bin": {
+    "repopulse-guard": "bin.mjs"
+  },
+  "files": [
+    "bin.mjs",
+    "dist/cli.js",
+    "LEIAME.md",
+    "banner.svg",
+    "CONTRIBUTING.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }

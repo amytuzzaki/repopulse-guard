@@ -1,0 +1,33 @@
+name: RepoPulse Guard
+description: Detect newly broken Markdown links and undocumented Node.js environment variables against a Git baseline.
+author: amytuzzaki
+branding:
+  icon: shield
+  color: blue
+inputs:
+  base:
+    description: Local commit or ref to compare against. Leave empty for a full scan.
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '24'
+    - name: Install locked scanner dependencies
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+    - name: Check links and environment variables
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      env:
+        GUARD_BASE: ${{ inputs.base }}
+      run: |
+        set -euo pipefail
+        args=(scan)
+        if [[ -n "$GUARD_BASE" ]]; then
+          args+=(--base "$GUARD_BASE")
+        fi
+        node "$GITHUB_ACTION_PATH/src/cli.ts" "${args[@]}"

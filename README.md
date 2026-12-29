@@ -9,6 +9,42 @@
 
 Delete a setup guide and the link in an untouched README breaks. A check limited to edited lines misses it. RepoPulse Guard scans both versions of the repository and reports the difference.
 
+## Install in another repository
+
+Run from the Git root with Node.js 24+ and Git. To install from the GitHub release, use the following commands.
+
+```sh
+npm install --save-dev github:amytuzzaki/repopulse-guard#v0.1.0
+npx repopulse-guard scan
+npx repopulse-guard scan --base HEAD --json
+```
+
+The Git install runs a TypeScript build. For a registry installation after npm publication, use `npm install --save-dev repopulse-guard@0.1.0` instead. Commit your lockfile. Scans skip directories named `node_modules`.
+
+## GitHub Actions
+
+Save this workflow as `.github/workflows/guard.yml` in your project. It compares pull requests against the base commit and runs a full scan on manual dispatch.
+
+```yaml
+name: RepoPulse Guard
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: amytuzzaki/repopulse-guard@v0.1.0
+        with:
+          base: ${{ github.event.pull_request.base.sha }}
+```
+
+The action sets up Node.js 24 and installs the scanner's locked dependency in the action directory. It does not install your project's dependencies. Use a separate job if your build requires another Node.js version. For a full scan, omit the `with` block on the last step.
+
 ## Try it in a temporary repository
 
 With Git and Node.js 24+ installed, run these commands in your terminal.

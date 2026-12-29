@@ -6,6 +6,18 @@
 
 Se você apagar um guia, o link no README pode quebrar mesmo que ninguém tenha editado o README. O RepoPulse Guard compara o projeto inteiro com um commit do Git e mostra quais links locais e variáveis de ambiente passaram a ter problemas.
 
+## Instalar em outro projeto
+
+Na raiz Git do outro projeto, com Node.js 24 ou superior, use a versão do GitHub. A instalação compila o código TypeScript.
+
+```powershell
+npm.cmd install --save-dev github:amytuzzaki/repopulse-guard#v0.1.0
+npx.cmd repopulse-guard scan
+npx.cmd repopulse-guard scan --base HEAD --json
+```
+
+Depois da publicação no registro npm, a alternativa é `npm.cmd install --save-dev repopulse-guard@0.1.0`. A análise ignora pastas chamadas `node_modules`. Para automatizar as verificações em pull requests, copie o [exemplo de GitHub Actions](README.md#github-actions) para `.github/workflows/guard.yml` no seu projeto.
+
 ## Demonstração no Windows
 
 Com Git e Node.js 24 ou superior, abra o PowerShell em uma pasta onde deseja clonar o projeto. Se já estiver na pasta do projeto, use apenas os dois últimos comandos.
